@@ -1,0 +1,49 @@
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #f8f9fc;
+  color: #222;
+  margin: 0;
+}
+
+#sidebar {
+  width: 220px;
+  min-height: 100vh;
+  position: sticky;
+  top: 0;
+}
+
+#sidebar .nav-link {
+  color: #ccc;
+  border-radius: 8px;
+  margin-bottom: 6px;
+}
+
+#sidebar .nav-link.active,
+#sidebar .nav-link:hover {
+  background: #495057;
+  color: #fff;
+}
+
+#main-content {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.card-stat {
+  border: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  border-radius: 12px;
+}
+
+.chart-container {
+  position: relative;
+  height: 220px;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  #sidebar { width: 100px; }
+  #sidebar .nav-link span { display: none; }
+  .chart-container { height: 160px; }
+}
