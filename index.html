@@ -330,26 +330,43 @@
       },options:{scales:{y:{beginAtZero:true}}}});
     }
 
-    // ✅ Update profil (nama + upload foto)
+    // ✅ Update profil (nama + upload foto) - TELAH DIPERBAIKI
     function updateProfile(e){
       e.preventDefault();
       const name = document.getElementById("editName").value.trim();
       const file = document.getElementById("editPic").files[0];
+      
+      let allUsers = JSON.parse(localStorage.getItem("users")) || [];
+
+      const simpanPerubahan = (photoData) => {
+        // 1. Update data loggedInUser
+        const updatedUser = {...loggedInUser, nama: name, photo: photoData || loggedInUser.photo};
+        localStorage.setItem("loggedInUser", JSON.stringify(updatedUser));
+        
+        // 2. Update data di array 'users' (PENTING untuk menjaga foto saat relogin)
+        const userIndex = allUsers.findIndex(u => u.email === loggedInUser.email);
+        if(userIndex !== -1) {
+          allUsers[userIndex] = updatedUser; 
+          localStorage.setItem("users", JSON.stringify(allUsers));
+        }
+
+        showToast("Profil diperbarui!");
+        setTimeout(()=>location.reload(),800);
+      }
 
       if (file) {
         const reader = new FileReader();
         reader.onload = function(evt) {
-          const updatedUser = {...loggedInUser, nama: name, photo: evt.target.result};
-          localStorage.setItem("loggedInUser", JSON.stringify(updatedUser));
-          showToast("Profil diperbarui!");
-          setTimeout(()=>location.reload(),800);
+          simpanPerubahan(evt.target.result);
         };
         reader.readAsDataURL(file);
       } else {
-        const updatedUser = {...loggedInUser, nama: name};
-        localStorage.setItem("loggedInUser", JSON.stringify(updatedUser));
-        showToast("Profil diperbarui!");
-        setTimeout(()=>location.reload(),800);
+        // Cek apakah nama berubah
+        if (name !== loggedInUser.nama) {
+             simpanPerubahan(loggedInUser.photo);
+        } else {
+             showToast("Tidak ada perubahan profil!");
+        }
       }
     }
 
